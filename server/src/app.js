@@ -1,0 +1,26 @@
+import express from 'express';
+import cors from 'cors';
+import helmet from 'helmet';
+import cookieParser from 'cookie-parser';
+import { rateLimit } from 'express-rate-limit';
+import { env } from './config/env.js';
+import { authRouter } from './modules/auth/routes.js';
+import { applicationRouter } from './modules/applications/routes.js';
+import { interviewRouter } from './modules/interviews/routes.js';
+import { analyticsRouter } from './modules/analytics/routes.js';
+import { errorHandler, notFound } from './middleware/errors.js';
+
+export const app = express();
+app.disable('x-powered-by');
+app.use(helmet());
+app.use(cors({ origin: env.CLIENT_URL, credentials: true }));
+app.use(express.json({ limit: '100kb' }));
+app.use(cookieParser());
+app.use('/api/v1', rateLimit({ windowMs: 15 * 60 * 1000, limit: 300, standardHeaders: 'draft-8', legacyHeaders: false }));
+app.get('/api/v1/health', (_req, res) => res.json({ success: true, data: { status: 'ok' } }));
+app.use('/api/v1/auth', authRouter);
+app.use('/api/v1/applications', applicationRouter);
+app.use('/api/v1/interviews', interviewRouter);
+app.use('/api/v1/analytics', analyticsRouter);
+app.use(notFound);
+app.use(errorHandler);

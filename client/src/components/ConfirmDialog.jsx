@@ -1,0 +1,3 @@
+export function ConfirmDialog({ title, message, onCancel, onConfirm, busy }) {
+  return <div className="modal-backdrop" role="presentation" onMouseDown={onCancel}><div className="modal" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" onMouseDown={event => event.stopPropagation()}><h2 id="confirm-title">{title}</h2><p>{message}</p><div className="modal-actions"><button className="button secondary" onClick={onCancel} disabled={busy}>Cancel</button><button className="button danger" onClick={onConfirm} disabled={busy}>{busy ? 'Deleting…' : 'Delete'}</button></div></div></div>;
+}
