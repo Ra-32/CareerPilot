@@ -123,7 +123,7 @@ The execution record in [TESTING.md](TESTING.md) separates checks that passed, f
 
 ## Screenshots and demo
 
-![Dashboard](./screenshots/dashboard.jpeg)
+![Dashboard](./screenshots/dashobard.jpeg)
 
 ![Analytics](./screenshots/analytics.jpeg)
 
